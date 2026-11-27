@@ -1,2 +1,3 @@
 # TTS_reader
-Text-to_speech from straight text. More enhanced than common TTS applications 
+Text-To-Speech from straight text/MD files. More enhanced than common TTS applications.
+Multiple different AI generated speech patterns and styles
