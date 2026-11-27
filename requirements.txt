@@ -1,0 +1,2 @@
+# Core TTS engine (local, free, offline). Includes Finnish voices.
+piper-tts==1.8.0

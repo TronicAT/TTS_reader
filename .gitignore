@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Piper voice models (downloaded separately, large)
+voices/
+*.onnx
+*.onnx.json
+
+# Audio output
+*.wav
+!samples/*.wav
+out/

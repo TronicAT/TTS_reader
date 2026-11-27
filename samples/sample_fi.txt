@@ -1,0 +1,9 @@
+Tervetuloa TTS-lukijaan.
+
+Tämä on yksinkertainen testitiedosto. Se sisältää muutaman lauseen suomeksi,
+jotta voimme kuulla miltä paikallinen ääni kuulostaa.
+
+Sovellus osaa lukea tekstiä esim. kirjoista tai muistiinpanoista. Numerot kuten
+3.14 ja lyhenteet kuten jne. eivät katkaise lausetta väärästä kohdasta.
+
+Kiitos, että kokeilit! Toimiiko ääni mielestäsi hyvin?
