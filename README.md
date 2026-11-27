@@ -35,6 +35,129 @@ PYTHONPATH=src .venv/bin/python -m tts_reader.cli samples/sample_fi.txt
 ... -m tts_reader.cli book.txt --model voices/fi_FI-harri-medium.onnx
 ```
 
+## Tutorial: from zero to spoken text
+
+A step-by-step walkthrough for a fresh checkout.
+
+### 1. Get the code and a Python environment
+
+```bash
+git clone https://github.com/TronicAT/TTS_reader.git
+cd TTS_reader
+
+# A virtual environment keeps these packages isolated from your system Python
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+### 2. Get a voice
+
+Voices are separate model files (not included in the repo). See what's on
+offer, then download one by short name:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli --list-voices
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli --download-voice harri
+```
+
+See [Voices](#voices) below for all choices, including a more natural-sounding
+community voice (`asmo`).
+
+### 3. Check your audio works
+
+Live playback uses a system player. On most Linux desktops one is already
+installed — confirm with:
+
+```bash
+which paplay aplay ffplay   # at least one should print a path
+```
+
+### 4. Read something
+
+Start with the included sample to confirm everything is wired up:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli samples/sample_fi.txt
+```
+
+You should hear the sample read aloud. Now try your own file:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli /path/to/your.txt
+```
+
+### 5. Tune it
+
+```bash
+# Preview how the text is split into sentences — no audio, no voice needed.
+# Great for checking a new file before committing to a long read.
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli your.txt --dry-run
+
+# Slower, calmer pace (0.9). Use >1.0 to speed up.
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli your.txt --speed 0.9
+
+# Render to an audio file instead of playing live (good for long texts).
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli your.txt --save out/your.wav
+
+# Pick a voice by short name (see --list-voices). --download fetches it if missing.
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli your.txt --voice asmo --download
+```
+
+> **Tip:** tired of typing `PYTHONPATH=src .venv/bin/python -m tts_reader.cli`?
+> Install the project into the venv once with `.venv/bin/pip install -e .`,
+> then just run `.venv/bin/tts-reader your.txt`.
+
+### All command-line options
+
+| Option | What it does | Default |
+|--------|--------------|---------|
+| `file` | The text file to read | — |
+| `--voice NAME` | Pick a voice by short name (see `--list-voices`) | `harri` |
+| `--download` | Download the chosen `--voice` first if it's missing | off |
+| `-m`, `--model` | Explicit path to a `.onnx` voice model (overrides `--voice`) | — |
+| `--speed` | Speed multiplier: `1.0` normal, `>1` faster, `<1` slower | `1.0` |
+| `--save OUT.wav` | Write audio to a file instead of playing it live | off |
+| `--dry-run` | Print the sentence split and exit (no voice model needed) | off |
+| `--list-voices` | List known voices and whether they're installed, then exit | — |
+| `--download-voice NAME` | Download a voice by short name, then exit | — |
+
+## Voices
+
+Finnish has limited free/offline voices. The app ships a small catalogue so you
+can pick a voice by short name and switch freely — handy for comparing, and the
+basis for a voice dropdown in the GUI later.
+
+List them and their install status:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli --list-voices
+```
+
+| Short name | Language | How natural | Source |
+|------------|----------|-------------|--------|
+| `harri` *(default)* | Finnish | Decent | Official Piper voice |
+| `harri-low` | Finnish | Rougher, faster/lighter | Official Piper voice |
+| `asmo` | Finnish | Often more natural | Community (F5-TTS-derived) |
+
+Download and use any of them by name — `--download` fetches it on first use:
+
+```bash
+# Download ahead of time…
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli --download-voice asmo
+
+# …or download-on-demand while reading
+PYTHONPATH=src .venv/bin/python -m tts_reader.cli your.txt --voice asmo --download
+```
+
+Adding another voice is a one-line entry in `src/tts_reader/catalog.py`
+(no other code changes). Any Piper `.onnx` model also works directly via
+`--model /path/to/voice.onnx`.
+
+**Want ElevenLabs-level naturalness?** No free *offline* Finnish voice reaches
+that today. The realistic paths are a heavier local model (e.g. F5-TTS Finnish,
+needs more compute) or a cloud voice — both planned as a swappable engine in
+**M4**, so switching won't disturb the rest of the app.
+
 ## How it's built
 
 The code is split into layers that don't know about each other's internals, so
